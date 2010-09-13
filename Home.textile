@@ -1,1 +1,3 @@
-Welcome to the OpenMeta-analyst- wiki!
+OpenMeta[Analyst]. 
+
+A completely open source, cross-platform advanced meta-analysis tool.
