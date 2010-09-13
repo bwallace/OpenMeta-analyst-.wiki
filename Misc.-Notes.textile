@@ -1,0 +1,5 @@
+h1. On encoding strings:
+
+Note that QT houses strings as QtString objects. You should decode these as follows:
+
+bq. unicode(form.outcome_name_le.text().toUtf8(), "utf-8")
