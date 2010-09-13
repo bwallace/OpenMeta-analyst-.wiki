@@ -1,2 +1,4 @@
-* All computations will be done in R. 
+Some main points on the design:
+* All UI elements in Python (Qt).
+* All computations in R. 
 * All calls to R must be executed via the meta_py_r.py interface; no other module should ever reference R directly
