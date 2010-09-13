@@ -5,4 +5,4 @@ h1. Some main points on the design:
 
 h1. Data structures
 
-!http://imgur.com/nhupQ.png!
+!http://imgur.com/jL6Yy.png!
