@@ -6,3 +6,7 @@ h1. Some main points on the design:
 h1. Data structures
 
 !http://imgur.com/jL6Yy.png!
+
+h2. Covariates.
+
+A list of Covariate objects will live on the dataset. Each study will contain a dictionary mapping covariate names to values (i.e., the value of said covariate for the associated study). 
