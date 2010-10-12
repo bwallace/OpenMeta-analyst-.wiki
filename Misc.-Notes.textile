@@ -1,3 +1,6 @@
+h1. Misc. Notes.
+
+
 h1. On encoding strings:
 
 Note that QT houses strings as QtString objects. You should decode these as follows:
@@ -29,3 +32,7 @@ bq. self.tableView = QtGui.QTableView(self.nav_frame)
 With:
 
 bq. self.tableView = ma_data_table_view.MADataTable(self.nav_frame)
+
+h1. Clear all variables in R (because I always forget how)
+
+bq. >  rm(list=ls(all=TRUE)) 
