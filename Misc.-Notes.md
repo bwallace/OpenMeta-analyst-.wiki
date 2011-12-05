@@ -33,6 +33,13 @@ With:
 
 bq. self.tableView = ma_data_table_view.MADataTable(self.nav_frame)
 
+*you must also do this for results_window.py: we've subclassed QTextEdit to produce console-like behavior*
+
+import qconsole
+...
+#self.psuedo_console = QtGui.QTextEdit(self.splitter)
+self.psuedo_console = qconsole.QConsole(self.splitter)
+
 h1. Clear all variables in R (because I always forget how)
 
 bq. >  rm(list=ls(all=TRUE)) 
