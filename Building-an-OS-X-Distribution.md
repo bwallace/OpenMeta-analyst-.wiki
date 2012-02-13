@@ -1,13 +1,9 @@
-To build a Windows binary, we're using Py2exe. The nearest equivalent for mac is py2app. However, I could not get a build going with py2app, presumably because of complications caused by PyQt. A consultation of the Internet seems many people have run into this. Fortunately, PyInstaller seems to work beautifully (see: http://tech.xster.net/tips/deploy-pyqt-applications-on-mac-os-x-with-pyinstaller/). 
+We have moved to using [cx-freeze](http://cx-freeze.sourceforge.net/) for creating mac builds. Once cxfreeze is built and in your path, the following should do the trick:
+
+> cxfreeze path/to/meta_form.py 
+
+This will generate a double-clickable executable (by default in the "dist" directory of whatever directory cx_freeze is in). 
+Hurray!
 
 
-```python
-svn co http://svn.pyinstaller.org/trunk ~/PyInstaller
-cd ~/PyInstaller
-python Configure.py
-python Makespec.py --onefile [path to OpenMeta]/meta_form.py
-python Build.py meta_form/meta_form.spec
-```
-
-
-This will generate a double-clickable executable. Hurray!
+@TODO figure out R packaging...
