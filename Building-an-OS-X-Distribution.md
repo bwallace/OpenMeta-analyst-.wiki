@@ -17,12 +17,12 @@ There's also the issue of setting a pointer to (our) R distribution. This can be
 
 This tells cx_freeze to run open_meta_mac first -- this script sets the R_HOME variable accordingly. 
 
-There are other issues. First, the program will try to load dynamic libraries from absolute paths that don't exist on target machines (/opt/local/...), even those the libraries it's trying to load are in the "dist" directory. You can fix this by exporting the environment variable DYLD_LIBRARY_PATH to point to the dist directory, e.g.,
+There are other issues. First, the program will try to load dynamic libraries from absolute paths that don't exist on target machines (/opt/local/...), even those the libraries it's trying to load are in the "dist" directory. You can fix this by exporting the environment variable DYLD_LIBRARY_PATH to point to the dist directory, e.g., 
 
 >export DYLD_LIBRARY_PATH=/Users/issa/Desktop/dist
 
 In the future this will be moved to the open_meta_mac.py script, like R_HOME.
 
-Crucially, you need to replace the "libiconv" library in the generated binary -- otherwise you will get "_iconv" errors. More recent versions of this will suffice. I resolved the issue by copying the version on my local machine (dated 6/24/10). Look for "libiconv.dylib" and overwrite the current version in the "dist" directory. 
+Crucially, you need to replace the "libiconv" library in the generated binary -- otherwise you will get "_iconv" errors. More recent versions of this will suffice. I resolved the issue by copying the version on my local machine (dated 6/24/10): this is saved locally in the tellingly named 'use-this-libconv' directory, or look for "libiconv.dylib" and overwrite the current version in the "dist" directory. 
 
 Finally, you'll also need to copy the qtmenu.nib file to the "dist" directory.
