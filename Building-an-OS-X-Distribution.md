@@ -26,3 +26,7 @@ In the future this will be moved to the open_meta_mac.py script, like R_HOME.
 Crucially, you need to replace the "libiconv" library in the generated binary -- otherwise you will get "_iconv" errors. More recent versions of this will suffice. I resolved the issue by copying the version on my local machine (dated 6/24/10): this is saved locally in the tellingly named 'use-this-libconv' directory, or look for "libiconv.dylib" and overwrite the current version in the "dist" directory. 
 
 Finally, you'll also need to copy the qtmenu.nib file to the "dist" directory.
+
+To update the R library, build openmetar in the usual way (via console) and install it. then copy the built library to the R_dist directory. This is at:
+
+> /Library/Frameworks/R.framework/Versions/2.10/Resources/library 
