@@ -1,5 +1,16 @@
 h1. Misc. Notes.
 
+h1. Notes on Building for Windows
+
+Use: python setup.py py2exe
+
+Note that we can make the console disappear by editing the setup.py file to read:
+
+bq. setup(windows=["meta_form.py"])
+
+Instead of:
+
+bq. setup(console=["meta_form.py"])
 
 h1. On encoding strings:
 
