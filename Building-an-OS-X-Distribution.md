@@ -21,7 +21,9 @@ There are other issues. First, the program will try to load dynamic libraries fr
 
 >export DYLD_LIBRARY_PATH=/Users/issa/Desktop/dist
 
-In the future this will be moved to the open_meta_mac.py script, like R_HOME.
+This has been moved to the open_meta_mac.py script, like R_HOME. It usually works, *however*, on some machines it doesn't seem to work for some unknown/frustrating reason. Indeed, in such cases, doing the above at the console and then launching the program does the trick. This *should* be exactly equivalent to doing it at the console manually. sigh.
+
+In general, sometimes R libraries/packages rely on dylib files. In such cases, make sure you distribute the corresponding files in the dist directory! Otherwise you will get complaints that they don't exist/cannot be loaded.
 
 **Crucially, you need to replace the "libiconv" library in the generated binary -- otherwise you will get "_iconv" errors. More recent versions of this will suffice. I resolved the issue by copying the version on my local machine (dated 6/24/10): this is saved locally in the tellingly named 'use-this-libconv' directory, or look for "libiconv.dylib" and overwrite the current version in the "dist" directory. **
 
