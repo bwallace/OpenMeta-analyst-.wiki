@@ -1,5 +1,5 @@
 We rely on the HSROC library for diagnostic bivariate analysis. You can build this in Windows in the usual way, but make sure the Rtools bin directory is in your path (by default, Rtools will set this to: C:\Rtools\bin). 
-
+> PATH = C:Rtools\bin;%path%
 > R CMD build HSROC
 > R CMD INSTALL HSROC
 
