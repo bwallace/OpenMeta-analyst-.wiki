@@ -32,3 +32,8 @@ Finally, you'll also need to copy the qtmenu.nib file to the "dist" directory.
 To update the R library, build openmetar in the usual way (via console) and install it. then copy the built library to the R_dist directory. This is at:
 
 > /Library/Frameworks/R.framework/Versions/2.10/Resources/library 
+
+
+A last note to self: make sure you use the correct python path, i.e., do
+>  export PATH=/Library/Frameworks/Python.framework/Versions/2.7/bin/:$PATH
+Before building.
