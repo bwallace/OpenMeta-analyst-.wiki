@@ -16,14 +16,21 @@ PyQt is very nice in many ways, but installing it on OS X can be a pain. We reco
 
 ### [rpy2](http://rpy.sourceforge.net/rpy2.html). 
 
-To talk to R from Python, we use [rpy2](http://rpy.sourceforge.net/rpy2.html). Follow the installation instructions on the website. (Generally one can get by using easy_install rpy2 if [setup_tools](pypi.python.org/pypi/setuptools) are available; though there are sometimes snafus if you have a version of R that wasn't compiled with the correct flags).
- 
+To talk to R from Python, we use [rpy2](http://rpy.sourceforge.net/rpy2.html). Follow the installation instructions on the website. (Generally one can get by using easy_install rpy2 if [setup_tools](pypi.python.org/pypi/setuptools) are available; though there are sometimes snafus if you have a version of R that wasn't compiled with the correct flags). To make sure it installed correctly, fire up python and try:
+
+> import rpy2
+> from rpy2 import robjects as ro
+> ro.r("2+2")
+
+You should get 4.
+
 ## R dependencies
 --
 The aim here is to install dependencies sufficient to build and install the openmetar package, which can be found under the R directory in the repo. There is an "install.r" script that should do most of this for you:
 > source("install.r")
 within R. 
 
+If you'd rather install dependencies manually, openmetar depends on the following packages:
 * metafor
 * lme4
 * hsroc
