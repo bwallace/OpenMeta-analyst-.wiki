@@ -3,7 +3,9 @@ These are instructions for setting up a development environment for OpenMeta-Ana
 OpenMeta is written in Python & R. For the former, we recommend Python 2.7. For R, we now use R 2.15. On Windows, we advise one to install the binary distribution of Python 2.7, which can be retrieved [here](http://www.python.org/getit/windows/). For Mac, one may want to use the MacPorts version, if only to try and avoid headaches in installing PyQt (more on that next).
 
 ## Python dependencies
-### [PyQt4](http://www.riverbankcomputing.co.uk/software/pyqt/download/) We use PyQt4 for our GUI library. Windows users can just grab the binary ([here](http://www.riverbankcomputing.co.uk/software/pyqt/download/)) and install it.
+### [PyQt4](http://www.riverbankcomputing.co.uk/software/pyqt/download/) 
+
+We use PyQt4 for our GUI library. Windows users can just grab the binary ([here](http://www.riverbankcomputing.co.uk/software/pyqt/download/)) and install it.
 
 PyQt is very nice in many ways, but installing it on OS X can be a pain. We recommend either using [MacPorts](http://www.macports.org/) or following the directions here: [http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html](http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html). For the former, take the following steps:
 
