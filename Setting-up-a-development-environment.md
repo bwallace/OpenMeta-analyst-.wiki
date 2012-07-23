@@ -8,6 +8,7 @@ OpenMeta is written in Python & R. For the former, we recommend Python 2.7. For 
 PyQt is very nice in many ways, but installing it on OS X can be a pain. We recommend either using [MacPorts](http://www.macports.org/) or following the directions here: [http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html](http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html). For the former, take the following steps:
 
 1) Install MacPorts from http://www.macports.org
+
 2) Open a terminal window and execute:
 > $ sudo port install py27-pyqt4
 
