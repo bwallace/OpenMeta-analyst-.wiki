@@ -12,7 +12,9 @@ PyQt is very nice in many ways, but installing it on OS X can be a pain. We reco
 2) Open a terminal window and execute:
 > $ sudo port install py27-pyqt4
 
-### [rpy2](http://rpy.sourceforge.net/rpy2.html). To talk to R from Python, we use [rpy2](http://rpy.sourceforge.net/rpy2.html). Follow the installation instructions on the website. (Generally one can get by using easy_install rpy2 if [setup_tools](pypi.python.org/pypi/setuptools) are available; though there are sometimes snafus if you have a version of R that wasn't compiled with the correct flags).
+### [rpy2](http://rpy.sourceforge.net/rpy2.html). 
+
+To talk to R from Python, we use [rpy2](http://rpy.sourceforge.net/rpy2.html). Follow the installation instructions on the website. (Generally one can get by using easy_install rpy2 if [setup_tools](pypi.python.org/pypi/setuptools) are available; though there are sometimes snafus if you have a version of R that wasn't compiled with the correct flags).
  
 ## R dependencies
 --
