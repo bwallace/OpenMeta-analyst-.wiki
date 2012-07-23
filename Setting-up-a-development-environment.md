@@ -20,4 +20,11 @@ To talk to R from Python, we use [rpy2](http://rpy.sourceforge.net/rpy2.html). F
  
 ## R dependencies
 --
-The aim here is to install dependencies sufficient to build and install the openmetar package, which can be found under the R directory in the repo.
+The aim here is to install dependencies sufficient to build and install the openmetar package, which can be found under the R directory in the repo. There is an "install.r" script that should do most of this for you:
+> source("install.r")
+within R. 
+
+* metafor
+* lme4
+* hsroc
+* igraph
