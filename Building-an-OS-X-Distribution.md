@@ -37,3 +37,9 @@ To update the R library, build openmetar in the usual way (via console) and inst
 A last note to self: make sure you use the correct python path, i.e., do
 >  export PATH=/Library/Frameworks/Python.framework/Versions/2.7/bin/:$PATH
 Before building.
+
+
+--- 
+With 4.3: 
+
+sudo cx_Freeze-4.3/build/scripts-2.7/cxfreeze OpenMeta-analyst-/meta_form.py  --init-script=/Users/bwallace/dev/cx_Freeze-4.3/initscripts/open_meta_mac.py
