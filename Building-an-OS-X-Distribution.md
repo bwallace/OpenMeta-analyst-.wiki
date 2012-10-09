@@ -49,9 +49,16 @@ sudo cx_Freeze-4.3/build/scripts-2.7/cxfreeze OpenMeta-analyst-/meta_form.py  --
 --
 *New issues with OS X 10.7 (mountain lion)*. This move caused all sorts of problems. The biggest issue seems to be with libiconv.2.dylib. But first, a summary of what we're doing now. 
 
-* We now build an app. This is done with   
+* We now build an app. This is done with cx_Freeze -- output goes to dev/frozen. 
 
-> > otool -L libpango-1.0.0.dylib
+In general, check your dependency paths as follows:
 
-> > sudo install_name_tool -change libiconv.2.dylib @executable_path/libiconv.2.8.dylib meta_form
+> otool -L libpango-1.0.0.dylib
 
+The cx_Freeze script should change all absolute paths to relative. /opt/local *should not appear* in the output from doing the above. However, if it does that same file better be distributed in the OpenMeta directory. This will be found because you set the dyld_fallback path in the init_script (open_meta_mac.py) 
+
+There are issues with libiconv. Terrible, terrible issues. QT depends on version 7; everything else on version 8 (which I believe shipped with 10.7). Hence I distribute two versions, calling version 8 libiconv.2.8.dylib. I then change the pointers of the libraries that depend on libiconv.8 to this library, as follows:
+
+> sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2.8.dylib libpango-1.0.0.dylib
+
+You shouldn't need to do this again, so long as you copy the *.dylibs in the "dylibs" directory (in Frozen). (You may want to explicitly rename libiconv.2 to libiconv.2.7 in the future, in case someone happens to have this version at /opt/local or whatever on their own machine -- the program will throw up if it tries to load this guy.)
