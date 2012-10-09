@@ -1,4 +1,6 @@
-We have moved to using [cx-freeze](http://cx-freeze.sourceforge.net/) for creating mac builds. Once cxfreeze is built and in your path, the following should do the trick:
+We have moved to using [cx-freeze](http://cx-freeze.sourceforge.net/) for creating mac builds. NOTE, the immediately following is slightly outdated. Please skip to the bottom to see updates since the move to OS X 10.7. 
+
+Once cxfreeze is built and in your path, the following should do the trick:
 
 > cxfreeze path/to/meta_form.py 
 
@@ -43,3 +45,13 @@ Before building.
 With 4.3: 
 
 sudo cx_Freeze-4.3/build/scripts-2.7/cxfreeze OpenMeta-analyst-/meta_form.py  --init-script=/Users/bwallace/dev/cx_Freeze-4.3/initscripts/open_meta_mac.py
+
+--
+*New issues with OS X 10.7 (mountain lion)*. This move caused all sorts of problems. The biggest issue seems to be with libiconv.2.dylib. But first, a summary of what we're doing now. 
+
+* We now build an app. This is done with   
+
+> > otool -L libpango-1.0.0.dylib
+
+> > sudo install_name_tool -change libiconv.2.dylib @executable_path/libiconv.2.8.dylib meta_form
+
