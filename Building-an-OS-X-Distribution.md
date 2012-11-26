@@ -1,5 +1,9 @@
 We have moved to using [cx-freeze](http://cx-freeze.sourceforge.net/) for creating mac builds. NOTE, the immediately following is slightly outdated. Please skip to the bottom to see updates since the move to OS X 10.7. 
 
+
+
+## OUTDATED -- kept for posterity see bottom of page for more recent! ##
+
 Once cxfreeze is built and in your path, the following should do the trick:
 
 > cxfreeze path/to/meta_form.py 
@@ -47,6 +51,20 @@ With 4.3:
 sudo cx_Freeze-4.3/build/scripts-2.7/cxfreeze OpenMeta-analyst-/meta_form.py  --init-script=/Users/bwallace/dev/cx_Freeze-4.3/initscripts/open_meta_mac.py
 
 --
+
+## POST MOUNTAIN-LION ##
+
+First, delete the app at dev/OpenMetaAnalyst currently (otherwise you will get errors when you try to build). You will be re-using things in dev/frozen/prototype, DO NOT DELETE THIS.
+
+> cd dev/OpenMetaAanalyst
+> sudo python-oma setup_redux.py build
+
+Then copy dylibs from the dylibs directory into the dev/frozen/OpenMetaAnalyst.app/Contents/MacOS (see below for notes). Further, you'll need to grab the R_dist folder from an existing build and drop this in the same directory. (Overwrite open_meta_r as appropriate). Note that R libs live locally @:
+
+> /Library/Frameworks/R.framework/Versions/2.13/Resources/library
+
+Finally, open meta.ico and 'get info' on OpenMetaAnalyst.app. Then copy the icon and paste it into the icon spot in the info panel of the app.
+
 *New issues with OS X 10.7 (mountain lion)*. This move caused all sorts of problems. The biggest issue seems to be with libiconv.2.dylib. But first, a summary of what we're doing now. 
 
 * We now build an app. This is done with cx_Freeze -- output goes to dev/frozen. 
