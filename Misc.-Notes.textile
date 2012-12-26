@@ -51,6 +51,15 @@ import qconsole
 #self.psuedo_console = QtGui.QTextEdit(self.splitter)
 self.psuedo_console = qconsole.QConsole(self.splitter)
 
+
+h2. Special notes on OS X
+
+Make sure you are using the correct version of python (obviously) for pyuic, otherwise this will fail (and complain about no PyQT module). I think that on my box, for example, the fact that I use a special python version for QT stuff throws off pyuic4. You can just do this, instead:
+
+> python-oma /opt/local/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/site-packages/PyQt4/uic/pyuic.py start_up2.ui -o ui_start_up2.py
+
+Thereby explicitly using the correct version.
+
 h1. Clear all variables in R (because I always forget how)
 
 bq. >  rm(list=ls(all=TRUE)) 
