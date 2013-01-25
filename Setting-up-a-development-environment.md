@@ -33,5 +33,7 @@ within R.
 If you'd rather install dependencies manually, openmetar depends on the following packages:
 * metafor
 * lme4
-* hsroc
 * igraph
+* hsroc (SEE NOTE)
+
+Note: The hsroc package used should be the one found in the OpenMetaAnalyst/R directory, not the one from CRAN. The version in OpenMetaAnalyst/R has been modified.
