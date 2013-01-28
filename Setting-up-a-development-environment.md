@@ -3,6 +3,9 @@ These are instructions for setting up a development environment for OpenMeta-Ana
 OpenMeta is written in Python & R. For the former, we recommend Python 2.7. For R, we now use R 2.13. On Windows, we advise one to install the binary distribution of Python 2.7, which can be retrieved [here](http://www.python.org/getit/windows/). For Mac, one may want to use the MacPorts version, if only to try and avoid headaches in installing PyQt (more on that next).
 
 ## Python dependencies
+
+On Ubuntu `sudo apt-get install r-base-core python-rpy2 python-qt4`
+
 ### [PyQt4](http://www.riverbankcomputing.co.uk/software/pyqt/download/) 
 
 We use PyQt4 for our GUI library. Windows users can just grab the binary ([here](http://www.riverbankcomputing.co.uk/software/pyqt/download/)) and install it.
@@ -43,3 +46,5 @@ If you'd rather install dependencies manually, openmetar depends on the followin
 * hsroc (SEE NOTE)
 
 Note: The hsroc package used should be the one found in the OpenMetaAnalyst/R directory, not the one from CRAN. The version in OpenMetaAnalyst/R has been modified.
+
+Note: on Ubuntu, mcmcpack and lme4 are also available from APT: `sudo apt-get install r-cran-mcmcpack r-cran-lme4`
