@@ -18,6 +18,17 @@ PyQt is very nice in many ways, but installing it on OS X can be a pain. We reco
 > $ sudo port install py27-pyqt4
 
 ### Preparing R
+
+1) Use Macports if you want your life to be easy:
+> $ sudo port install py27-rpy2
+
+This will install R and rpy2 (since rpy2 depends on R)
+
+2) Set the environment variable correctly for Renviron: Add the following in your .profile:
+export $R_HOME=/opt/local/lib/R/etc/x86_64
+Change the directory to the location of your Renviron file. The above is for if your R installation was installed through MacPorts.
+
+Ignore the following if you installed R with macports:
 In order to compile R, gfortran must be installed but the one on CRAN doesn't work for OSX >= 10.7. Use the macports version instead.
 R must be compiled with ./configure --enable-shlibs for rpy2 to work 
 
