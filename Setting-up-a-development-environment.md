@@ -25,7 +25,9 @@ PyQt is very nice in many ways, but installing it on OS X can be a pain. We reco
 This will install R and rpy2 (since rpy2 depends on R)
 
 2) Set the environment variable correctly for Renviron: Add the following in your .profile:
-export $R_HOME=/opt/local/lib/R/etc/x86_64
+***
+'export $R_HOME=/opt/local/lib/R/etc/x86_64'
+***
 Change the directory to the location of your Renviron file. The above is for if your R installation was installed through MacPorts.
 
 Ignore the following if you installed R with macports:
