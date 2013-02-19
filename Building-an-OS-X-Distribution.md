@@ -80,3 +80,9 @@ There are issues with libiconv. Terrible, terrible issues. QT depends on version
 > sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2.8.dylib libpango-1.0.0.dylib
 
 You shouldn't need to do this again, so long as you copy the *.dylibs in the "dylibs" directory (in Frozen). (You may want to explicitly rename libiconv.2 to libiconv.2.7 in the future, in case someone happens to have this version at /opt/local or whatever on their own machine -- the program will throw up if it tries to load this guy.)
+
+Another small note on Mac Applications; when you launch the program via double-clicking, the relative R directory seems to be the very top level (i.e., the folder from where the program was launched). For whatever reason, the OS will often not let Python (or R) create sub-directories here. Notably, this means r_tmp will not be created, which means when you try and run an analysis, it will fail. Confusingly, when you invoke the application manually, i.e., via:
+
+> OpenMetaAnalyst.app/Contents/MacOS/meta_form
+
+It creates the tmp dir as expected (and will subsequently run fine afterward via double-click launch). As a short-term fix, I have added an r_tmp folder to the top-level directory in the distribution. 
