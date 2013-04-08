@@ -1,7 +1,11 @@
-Similar interface, but remove:
-* Diagnostic
+Similar interface, but: 
+* Remove diagnostic
 * Change "grp" to "tmt" (or short for treatment). 
+* Allow users to enter the SE
+* Allow import from CSV
+* Add log response ratio
 
-Allow users to enter the SE
+Longer-term stuff
+* Randomization/bootstrap
 
-Add log response ratio
+
