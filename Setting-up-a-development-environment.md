@@ -68,3 +68,4 @@ Note: on Ubuntu, mcmcpack and lme4 are also available from APT: `sudo apt-get in
 2. get this rpy2 fixed for winows: https://bitbucket.org/breisfeld/rpy2_w32_fix/issue/1/binary-installer-for-win32
 
 Need http://cran.r-project.org/bin/windows/Rtools/ to build packages
+http://www1.appstate.edu/~arnholta/Software/MakingPackagesUnderWindows.pdf
