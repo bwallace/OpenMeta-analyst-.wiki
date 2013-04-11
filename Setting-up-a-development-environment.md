@@ -62,3 +62,7 @@ If you'd rather install dependencies manually, openmetar depends on the followin
 Note: The hsroc package used should be the one found in the OpenMetaAnalyst/R directory, not the one from CRAN. The version in OpenMetaAnalyst/R has been modified.
 
 Note: on Ubuntu, mcmcpack and lme4 are also available from APT: `sudo apt-get install r-cran-mcmcpack r-cran-lme4`
+
+### How to Install rpy2 under windows.
+1. Install python 2.7
+2. get this rpy2 fixed for winows: https://bitbucket.org/breisfeld/rpy2_w32_fix/issue/1/binary-installer-for-win32
