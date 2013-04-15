@@ -12,6 +12,14 @@ Instead of:
 
 bq. setup(console=["meta_form.py"])
 
+*UPDATED INSTRUCTIONS FOR BUILDING ON WINDOWS:*
+# python gsetup.py py2exe --includes sip
+# mkdir R_dist in /dist (i.e. the root build directory)
+# Copy R 2.15 or what-have-you to from the local install to R_dist
+# Edit building_in_windows\LaunchOpenMetaAnalyst.bat appropriately
+# Copy LaunchOpenMetaAnalyst.bat to root build directory (/dist)
+# Convert to exe with Bat To Exe Converter (v1.6 e.g. www.f2ko.de) and get set icon from images directory
+
 h1. On encoding strings:
 
 Note that QT houses strings as QtString objects. You should decode these as follows:
