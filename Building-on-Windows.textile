@@ -21,4 +21,4 @@ Note: Let OMADISTROOT refer to top-level build directory (i.e /dist)
 # Copy sample_data directory to OMADISTROOT/sample_data
 # Edit building_in_windows\LaunchOpenMetaAnalyst.bat so that R_dist/R-2.15.3 matches the name of the R folder you copied.
 # Copy LaunchOpenMetaAnalyst.bat to OMADISTROOT <pre><code> > cp ..\building_in_windows\LaunchOpenMetaAnalyst.bat LaunchOpenMetaAnalyst.bat</code></pre> (assuming you are still in the \dist directory in the terminal
-# Convert to exe with Bat To Exe Converter (v1.6 e.g. www.f2ko.de) and get set icon from images directory
+# Convert to exe with Bat To Exe Converter (v1.6 e.g. www.f2ko.de) and get set icon from images directory (meta.ico)
