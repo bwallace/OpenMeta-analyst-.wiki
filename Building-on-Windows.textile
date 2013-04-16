@@ -16,7 +16,7 @@ Note: Let OMADISTROOT refer to top-level build directory (i.e /dist)
 # Run clean_build.bat by doing <pre><code>> clean_build</code></pre>
 # type <pre><code>python gsetup_win.py py2exe --includes sip</code></pre>
 # change to OMADISTROOT: <pre><code>cd dist</code></pre>
-# mkdir R_dist in /dist (i.e. the root build directory)
+# Make R_dist directory <pre><code>mkdir R_dist</code></pre>
 # Copy R 2.15 or what-have-you to from the local install to R_dist
 # Copy sample_data directory to OMADISTROOT/sample_data
 # Edit building_in_windows\LaunchOpenMetaAnalyst.bat appropriately
