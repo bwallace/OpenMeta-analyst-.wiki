@@ -11,7 +11,7 @@ Instead of:
 bq. setup(console=["meta_form.py"])
 
 *UPDATED INSTRUCTIONS FOR BUILDING ON WINDOWS:*
-* Note: Let OMADISTROOT refer to top-level build directory (i.e /dist)
+Note: Let OMADISTROOT refer to top-level build directory (i.e /dist)
 # python gsetup.py py2exe --includes sip
 # mkdir R_dist in /dist (i.e. the root build directory)
 # Copy R 2.15 or what-have-you to from the local install to R_dist
