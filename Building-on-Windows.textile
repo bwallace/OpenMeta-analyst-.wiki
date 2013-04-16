@@ -10,7 +10,7 @@ Instead of:
 
 bq. setup(console=["meta_form.py"])
 
-*UPDATED INSTRUCTIONS FOR BUILDING ON WINDOWS:*
+*UPDATED INSTRUCTIONS FOR BUILDING ON WINDOWS: 4/16/2013 *
 Note: Let OMADISTROOT refer to top-level build directory (i.e /dist)
 # python gsetup.py py2exe --includes sip
 # mkdir R_dist in /dist (i.e. the root build directory)
