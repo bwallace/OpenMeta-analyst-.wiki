@@ -86,3 +86,13 @@ Another small note on Mac Applications; when you launch the program via double-c
 > OpenMetaAnalyst.app/Contents/MacOS/meta_form
 
 It creates the tmp dir as expected (and will subsequently run fine afterward via double-click launch). As a short-term fix, I have added an r_tmp folder to the top-level directory in the distribution. 
+
+Concise instructions to myself:
+
+1. `python setup_redux.py build`
+2. In frozen directory: `mv libiconv.2.dylib libiconv.2-v8.dylib`
+3. `cp /usr/lib/libiconv.2.dylib libiconv.2.dylib`
+4. `sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libR.dylib`
+`sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libiconv.2-v8.dylib`
+`sudo install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.2.dylib: libiconv.2.dylib`
+`sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libintl.8.dylib`
