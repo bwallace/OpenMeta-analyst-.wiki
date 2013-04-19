@@ -90,9 +90,12 @@ It creates the tmp dir as expected (and will subsequently run fine afterward via
 Concise instructions to myself:
 
 1. `python setup_redux.py build`
-2. In frozen directory: `mv libiconv.2.dylib libiconv.2-v8.dylib`
+2. In frozen directory in MacOS folder: `mv libiconv.2.dylib libiconv.2-v8.dylib`
 3. `cp /usr/lib/libiconv.2.dylib libiconv.2.dylib`
-4. `sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libR.dylib`
-`sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libiconv.2-v8.dylib`
-`sudo install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.2.dylib: libiconv.2.dylib`
+4. 
+`sudo install_name_tool -id @executable_path/libiconv.2-v8.dylib libiconv.2-v8.dylib`
+`sudo install_name_tool -id @executable_path/libiconv.2.dylib libiconv.2.dylib`
+`sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libR.dylib`
 `sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libintl.8.dylib`
+
+5. `export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
