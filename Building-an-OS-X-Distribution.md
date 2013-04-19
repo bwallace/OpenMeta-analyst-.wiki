@@ -111,6 +111,14 @@ Concise instructions to myself:
 `sudo install_name_tool -change /opt/local/lib/libpango-1.0.0.dylib @executable_path/libpango-1.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so`
 `sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpango-1.0.0.dylib `
 
+`cp /opt/local/lib/libgobject-2.0.0.dylib libgobject-2.0.0.dylib`
+`sudo install_name_tool -change /opt/local/lib/libgobject-2.0.0.dylib @executable_path/libgobject-2.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so`
+`sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libgobject-2.0.0.dylib `
+
+`cp /opt/local/lib/libglib-2.0.0.dylib libglib-2.0.0.dylib`
+`sudo install_name_tool -change /opt/local/lib/libglib-2.0.0.dylib @executable_path/libglib-2.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so`
+`sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libglib-2.0.0.dylib `
+
 
 
 5. `export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
