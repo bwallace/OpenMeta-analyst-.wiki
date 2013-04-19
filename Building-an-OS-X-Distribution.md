@@ -98,4 +98,8 @@ Concise instructions to myself:
 `sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libR.dylib`
 `sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libintl.8.dylib`
 
+`sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib R_dist/2.15/library/igraph/libs/x86_64/igraph.so `
+`cp /opt/local/lib/libxml2.2.dylib libxml2.2.dylib`
+`sudo install_name_tool -change /opt/local/lib/libxml2.2.dylib @executable_path/libxml2.2.dylib R_dist/2.15/library/igraph/libs/x86_64/igraph.so`
+`sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libxml2.2.dylib `
 5. `export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
