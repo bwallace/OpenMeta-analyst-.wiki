@@ -92,7 +92,7 @@ Concise instructions to myself:
 1. `python setup_redux.py build`
 2. In frozen directory in MacOS folder: `mv libiconv.2.dylib libiconv.2-v8.dylib`
 3. `cp /usr/lib/libiconv.2.dylib libiconv.2.dylib`
-4. 
+4. Run all these crazy commands in order to fix dependency issues:
 `sudo install_name_tool -id @executable_path/libiconv.2-v8.dylib libiconv.2-v8.dylib`
 `sudo install_name_tool -id @executable_path/libiconv.2.dylib libiconv.2.dylib`
 `sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libR.dylib`
@@ -102,4 +102,15 @@ Concise instructions to myself:
 `cp /opt/local/lib/libxml2.2.dylib libxml2.2.dylib`
 `sudo install_name_tool -change /opt/local/lib/libxml2.2.dylib @executable_path/libxml2.2.dylib R_dist/2.15/library/igraph/libs/x86_64/igraph.so`
 `sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libxml2.2.dylib `
+
+`cp /opt/local/lib/libpangocairo-1.0.0.dylib libpangocairo-1.0.0.dylib`
+`sudo install_name_tool -change /opt/local/lib/libpangocairo-1.0.0.dylib @executable_path/libpangocairo-1.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so`
+`sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpangocairo-1.0.0.dylib `
+
+`cp /opt/local/lib/libpango-1.0.0.dylib libpango-1.0.0.dylib`
+`sudo install_name_tool -change /opt/local/lib/libpango-1.0.0.dylib @executable_path/libpango-1.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so`
+`sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpango-1.0.0.dylib `
+
+
+
 5. `export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
