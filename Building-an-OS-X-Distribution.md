@@ -91,7 +91,7 @@ Concise instructions to myself:
 
 1. Run `./clean_build` to clean out all the build info (may have to run as sudo)
 2. `python setup_redux.py build`
-2.5 Copy R_dist folder in to frozen folder
+2.5 Copy R_dist folder in to ../frozen/Openmetaapp/Contents/MacOS folder
 3. In frozen directory in MacOS folder: `mv libiconv.2.dylib libiconv.2-v8.dylib`
 4. `cp /usr/lib/libiconv.2.dylib libiconv.2.dylib`
 5. Run all these crazy commands in order to fix dependency issues:
