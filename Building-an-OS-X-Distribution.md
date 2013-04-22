@@ -91,108 +91,15 @@ Concise instructions to myself:
 
 1. Run `./clean_build` to clean out all the build info (may have to run as sudo)
 2. `python setup_redux.py build`
-2.5 Copy R_dist folder in to ../frozen/Openmetaapp/Contents/MacOS folder
-3. In frozen directory in MacOS folder: `mv libiconv.2.dylib libiconv.2-v8.dylib`
-4. `cp /usr/lib/libiconv.2.dylib libiconv.2.dylib`
-5. Run all these crazy commands in order to fix dependency issues:
+3. Copy R_dist folder in to ../frozen/Openmetaapp/Contents/MacOS folder
+4. In frozen directory in MacOS folder:
 
-#
-    sudo install_name_tool -id @executable_path/libiconv.2-v8.dylib libiconv.2-v8.dylib
-    sudo install_name_tool -id @executable_path/libiconv.2.dylib libiconv.2.dylib
-    sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libR.dylib
-    sudo install_name_tool -change @executable_path/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libintl.8.dylib
+    cp /usr/lib/libcups.2.dylib libcups.2.dylib
+    cp /usr/lib/libiconv.2.dylib libiconv.2.usr.lib.dylib 
+    sudo install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.2.usr.lib.dylib libcups.2.dylib
 
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib R_dist/2.15/library/igraph/libs/x86_64/igraph.so
-    cp /opt/local/lib/libxml2.2.dylib libxml2.2.dylib
-    sudo install_name_tool -change /opt/local/lib/libxml2.2.dylib @executable_path/libxml2.2.dylib R_dist/2.15/library/igraph/libs/x86_64/igraph.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libxml2.2.dylib
+5. Done??
 
-    cp /opt/local/lib/libpangocairo-1.0.0.dylib libpangocairo-1.0.0.dylib
-    sudo install_name_tool -change /opt/local/lib/libpangocairo-1.0.0.dylib @executable_path/libpangocairo-1.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpangocairo-1.0.0.dylib
-
-    cp /opt/local/lib/libpango-1.0.0.dylib libpango-1.0.0.dylib
-    sudo install_name_tool -change /opt/local/lib/libpango-1.0.0.dylib @executable_path/libpango-1.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpango-1.0.0.dylib
-
-    cp /opt/local/lib/libgobject-2.0.0.dylib libgobject-2.0.0.dylib
-    sudo install_name_tool -change /opt/local/lib/libgobject-2.0.0.dylib @executable_path/libgobject-2.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libgobject-2.0.0.dylib
-
-    cp /opt/local/lib/libglib-2.0.0.dylib libglib-2.0.0.dylib
-    sudo install_name_tool -change /opt/local/lib/libglib-2.0.0.dylib @executable_path/libglib-2.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libglib-2.0.0.dylib
-
-    cp /opt/local/lib/libgthread-2.0.0.dylib libgthread-2.0.0.dylib
-    sudo install_name_tool -change /opt/local/lib/libgthread-2.0.0.dylib @executable_path/libgthread-2.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libgthread-2.0.0.dylib
-
-    cp /opt/local/lib/libgmodule-2.0.0.dylib libgmodule-2.0.0.dylib
-    sudo install_name_tool -change /opt/local/lib/libgmodule-2.0.0.dylib @executable_path/libgmodule-2.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libgmodule-2.0.0.dylib
-
-    cp /opt/local/lib/libpangoft2-1.0.0.dylib libpangoft2-1.0.0.dylib
-    sudo install_name_tool -change /opt/local/lib/libpangoft2-1.0.0.dylib @executable_path/libpangoft2-1.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
-    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpangoft2-1.0.0.dylib
-
-6. `export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
-7. Here are some more commands that I made up and appear to do nothing:
-
-#
-
-    #libSM.6.dylib
-	    cp /opt/local/lib/libSM.6.dylib libSM.6.dylib
-	    sudo install_name_tool -change /opt/local/lib/libSM.6.dylib @executable_path/libSM.6.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libSM.6.dylib
-    #libICE.6.dylib
-	    cp /opt/local/lib/libICE.6.dylib libICE.6.dylib
-	    sudo install_name_tool -change /opt/local/lib/libICE.6.dylib @executable_path/libICE.6.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libICE.6.dylib
-    #libintl.8.dylib
-	    cp /opt/local/lib/libintl.8.dylib libintl.8.dylib
-	    sudo install_name_tool -change /opt/local/lib/libintl.8.dylib @executable_path/libintl.8.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libintl.8.dylib
-    #libfreetype.6.dylib         
-	    cp /opt/local/lib/libfreetype.6.dylib libfreetype.6.dylib
-	    sudo install_name_tool -change /opt/local/lib/libfreetype.6.dylib @executable_path/libfreetype.6.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libfreetype.6.dylib
-    #libfontconfig.1.dylib
-	    cp /opt/local/lib/libfontconfig.1.dylib libfontconfig.1.dylib
-	    sudo install_name_tool -change /opt/local/lib/libfontconfig.1.dylib @executable_path/libfontconfig.1.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libfontconfig.1.dylib
-    #libpng15.15.dylib
-	    cp /opt/local/lib/libpng15.15.dylib libpng15.15.dylib
-	    sudo install_name_tool -change /opt/local/lib/libpng15.15.dylib @executable_path/libpng15.15.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpng15.15.dylib
-    #libz.1.dylib
-	    cp /opt/local/lib/libz.1.dylib libz.1.dylib
-	    sudo install_name_tool -change /opt/local/lib/libz.1.dylib @executable_path/libz.1.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libz.1.dylib
-    #libcairo.2.dylib            
-	    cp /opt/local/lib/libcairo.2.dylib libcairo.2.dylib
-	    sudo install_name_tool -change /opt/local/lib/libcairo.2.dylib @executable_path/libcairo.2.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libcairo.2.dylib 
-    #libX11.6.dylib              
-	    cp /opt/local/lib/libX11.6.dylib libX11.6.dylib
-	    sudo install_name_tool -change /opt/local/lib/libX11.6.dylib  @executable_path/libX11.6.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libX11.6.dylib 
-    #libXext.6.dylib
-	    cp /opt/local/lib/libXext.6.dylib libXext.6.dylib
-	    sudo install_name_tool -change /opt/local/lib/libXext.6.dylib @executable_path/libXext.6.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libXext.6.dylib
-    #libXt.6.dylib
-	    cp /opt/local/lib/libXt.6.dylib libXt.6.dylib
-	    sudo install_name_tool -change /opt/local/lib/libXt.6.dylib @executable_path/libXt.6.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libXt.6.dylib
-    #libXmu.6.dylib
-	    cp /opt/local/lib/libXmu.6.dylib libXmu.6.dylib
-	    sudo install_name_tool -change /opt/local/lib/libXmu.6.dylib @executable_path/libXmu.6.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpangoft2-1.0.0.dylib
-    #libtiff.5.dylib
-	    cp /opt/local/lib/libtiff.5.dylib libtiff.5.dylib
-	    sudo install_name_tool -change /opt/local/lib/libtiff.5.dylib @executable_path/libtiff.5.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libtiff.5.dylib
-    #libjpeg.9.dylib
-	    cp /opt/local/lib/libjpeg.9.dylib libjpeg.9.dylib
-	    sudo install_name_tool -change /opt/local/lib/libjpeg.9.dylib @executable_path/libjpeg.9.dylib R_dist/2.15/modules/x86_64/R_X11.so
-	    sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libjpeg.9.dylib
+PS 
+Make sure the following environment variable is set in the open_meta_mac.py script:
+`export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
