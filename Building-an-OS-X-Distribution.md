@@ -89,10 +89,11 @@ It creates the tmp dir as expected (and will subsequently run fine afterward via
 
 Concise instructions to myself:
 
-1. `python setup_redux.py build`
-2. In frozen directory in MacOS folder: `mv libiconv.2.dylib libiconv.2-v8.dylib`
-3. `cp /usr/lib/libiconv.2.dylib libiconv.2.dylib`
-4. Run all these crazy commands in order to fix dependency issues:
+1. Run `./clean_build` to clean out all the build info (may have to run as sudo)
+2. `python setup_redux.py build`
+3. In frozen directory in MacOS folder: `mv libiconv.2.dylib libiconv.2-v8.dylib`
+4. `cp /usr/lib/libiconv.2.dylib libiconv.2.dylib`
+5. Run all these crazy commands in order to fix dependency issues:
 
 #
     sudo install_name_tool -id @executable_path/libiconv.2-v8.dylib libiconv.2-v8.dylib
@@ -133,8 +134,8 @@ Concise instructions to myself:
     sudo install_name_tool -change /opt/local/lib/libpangoft2-1.0.0.dylib @executable_path/libpangoft2-1.0.0.dylib R_dist/2.15/modules/x86_64/R_X11.so
     sudo install_name_tool -change /opt/local/lib/libiconv.2.dylib @executable_path/libiconv.2-v8.dylib libpangoft2-1.0.0.dylib
 
-5. `export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
-6. Here are some more commands that I made up and appear to do nothing:
+6. `export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
+7. Here are some more commands that I made up and appear to do nothing:
 
 #
 
