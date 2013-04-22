@@ -94,9 +94,12 @@ Concise instructions to myself:
 3. Copy R_dist folder in to ../frozen/Openmetaapp/Contents/MacOS folder
 4. In frozen directory in MacOS folder:
 
+# 
     cp /usr/lib/libcups.2.dylib libcups.2.dylib
-    cp /usr/lib/libiconv.2.dylib libiconv.2.usr.lib.dylib 
+    cp /usr/lib/libiconv.2.dylib libiconv.2.usr.lib.dylib
     sudo install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.2.usr.lib.dylib libcups.2.dylib
+
+
 
 5. Done??
 
