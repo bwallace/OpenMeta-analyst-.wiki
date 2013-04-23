@@ -100,6 +100,45 @@ Concise instructions to myself:
     sudo install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.2.usr.lib.dylib libcups.2.dylib
 
 
+    cp /opt/local/lib/libxml2.2.dylib libxml2.2.dylib
+    cp /opt/local/lib/libstdc++.6.dylib libstdc++.6.dylib
+    cp /opt/local/lib/libSM.6.dylib libSM.6.dylib 
+    cp /opt/local/lib/libICE.6.dylib libICE.6.dylib
+    cp /opt/local/lib/libpangocairo-1.0.0.dylib libpangocairo-1.0.0.dylib
+    cp /opt/local/lib/libpangoft2-1.0.0.dylib libpangoft2-1.0.0.dylib
+    cp /opt/local/lib/libpango-1.0.0.dylib libpango-1.0.0.dylib
+    cp /opt/local/lib/libgobject-2.0.0.dylib libgobject-2.0.0.dylib
+    cp /opt/local/lib/libglib-2.0.0.dylib libglib-2.0.0.dylib
+    cp /opt/local/lib/libfreetype.6.dylib libfreetype.6.dylib
+    cp /opt/local/lib/libfontconfig.1.dylib libfontconfig.1.dylib
+    cp /opt/local/lib/libcairo.2.dylib libcairo.2.dylib
+    cp /opt/local/lib/libX11.6.dylib libX11.6.dylib
+    cp /opt/local/lib/libXext.6.dylib libXext.6.dylib
+    cp /opt/local/lib/libXt.6.dylib libXt.6.dylib
+    cp /opt/local/lib/libXmu.6.dylib libXmu.6.dylib
+    cp /opt/local/lib/libtiff.5.dylib libtiff.5.dylib
+    cp /opt/local/lib/libjpeg.9.dylib libjpeg.9.dylib
+    cp /opt/local/lib/libpixman-1.0.dylib libpixman-1.0.dylib
+    cp /opt/local/lib/libxcb-shm.0.dylib libxcb-shm.0.dylib
+    cp /opt/local/lib/libX11-xcb.1.dylib libX11-xcb.1.dylib
+    cp /opt/local/lib/libxcb-render.0.dylib libxcb-render.0.dylib 
+    cp /opt/local/lib/libXrender.1.dylib libXrender.1.dylib 
+    cp /opt/local/lib/libxcb.1.dylib libxcb.1.dylib 
+    cp /opt/local/lib/libXau.6.dylib libXau.6.dylib 
+    cp /opt/local/lib/libXdmcp.6.dylib libXdmcp.6.dylib 
+    cp /opt/local/lib/libgmodule-2.0.0.dylib libgmodule-2.0.0.dylib
+    cp /opt/local/lib/libharfbuzz.0.dylib libharfbuzz.0.dylib 
+    cp /opt/local/lib/libgthread-2.0.0.dylib libgthread-2.0.0.dylib
+    cp /opt/local/lib/libffi.6.dylib libffi.6.dylib 
+    cp /opt/local/lib/libgraphite2.3.dylib libgraphite2.3.dylib
+    cp /opt/local/lib/libicule.49.dylib libicule.49.dylib
+    cp /opt/local/lib/libexpat.1.dylib libexpat.1.dylib
+
+     # To solve the text showing up as boxes issue
+     cp /opt/local/lib/pango/1.8.0/modules/* .
+
+
+
 
 5. Done??
 
