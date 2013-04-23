@@ -137,10 +137,10 @@ Concise instructions to myself:
      # To solve the text showing up as boxes issue
      cp /opt/local/lib/pango/1.8.0/modules/* .
 
-
-
-
-5. Done??
+5. `cp /opt/local/etc/pango/* .`
+6. Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
+7. Put this in open_meta-mac:
+`export PANGO_RC_FILE=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/pangorc `
 
 PS 
 Make sure the following environment variable is set in the open_meta_mac.py script:
