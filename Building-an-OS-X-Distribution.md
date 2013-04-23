@@ -139,7 +139,10 @@ Concise instructions to myself:
     cp /opt/local/etc/pango/* .
     cp /opt/local/etc/fonts/fonts.conf fonts.conf
 
-Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
+1. Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
+2. Edit paths in font-config to get rid of everything referring to /opt/paths
+
+
 6. Put this in open_meta-mac (with the appropriate path variables beforehand)
 #
     export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/
