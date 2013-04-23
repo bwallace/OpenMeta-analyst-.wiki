@@ -134,14 +134,15 @@ Concise instructions to myself:
     cp /opt/local/lib/libicule.49.dylib libicule.49.dylib
     cp /opt/local/lib/libexpat.1.dylib libexpat.1.dylib
 
-     # To solve the text showing up as boxes issue
-     cp /opt/local/lib/pango/1.8.0/modules/* .
+    # To solve the text showing up as boxes issue
+    cp /opt/local/lib/pango/1.8.0/modules/* .
+    cp /opt/local/etc/pango/* .
+    cp /opt/local/etc/fonts/fonts.conf fonts.conf
 
-5. `cp /opt/local/etc/pango/* .`
-6. Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
-7. Put this in open_meta-mac:
-`export PANGO_RC_FILE=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/pangorc `
-
-PS 
-Make sure the following environment variable is set in the open_meta_mac.py script:
-`export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/`
+Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
+6. Put this in open_meta-mac (with the appropriate path variables beforehand)
+#
+    export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/
+    export PANGO_RC_FILE=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/pangorc
+    export FONTCONFIG_FILE=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/fonts.conf
+    
