@@ -3,7 +3,8 @@ Concise instructions to myself:
 1. Run `./clean_build` to clean out all the build info (may have to run as sudo)
 2. `python setup_redux.py build`
 3. Copy R_dist folder in to ../frozen/Openmetaapp/Contents/MacOS folder
-4. In frozen directory in MacOS folder:
+4. Copy sample_data folder to ../frozen
+5. In frozen directory in MacOS folder:
 
 # 
     cp /usr/lib/libcups.2.dylib libcups.2.dylib
@@ -50,11 +51,13 @@ Concise instructions to myself:
     cp /opt/local/etc/pango/* .
     cp /opt/local/etc/fonts/fonts.conf fonts.conf
 
-1. Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
-2. Edit paths in font-config to get rid of everything referring to /opt/paths
+6. Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
+7. Edit paths in font-config to get rid of everything referring to /opt/paths
 
+# SHOULD BE DONE BY NOW
 
-6. Put this in open_meta-mac (with the appropriate path variables beforehand)
+Put this in open_meta-mac (with the appropriate path variables beforehand)
+
 #
     export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/
     export PANGO_RC_FILE=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/pangorc
