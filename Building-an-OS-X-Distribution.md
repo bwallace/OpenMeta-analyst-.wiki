@@ -1,5 +1,7 @@
 Concise instructions to myself:
 
+All you *really* need to do is run ./make_mac_build and that will do everything described below aside from making the executable have the right icon.
+
 1. Run `./clean_build` to clean out all the build info (may have to run as sudo)
 2. `python setup_redux.py build`
 3. Copy R_dist folder in to ../frozen/Openmetaapp/Contents/MacOS folder
@@ -51,7 +53,12 @@ Concise instructions to myself:
     cp /opt/local/etc/pango/* .
     cp /opt/local/etc/fonts/fonts.conf fonts.conf
 
-6. Edit paths in pangorc and pango.modules to refer just to the local path i.e. remove all top level directory stuff.
+6. Edit paths in pango.modules to refer just to the local path i.e. remove all top level directory stuff. Note: There is a function in open_meta_mac.py that creates pangorc with the path to pango.modules as required at run-time.
+
+7. Change app icon to that of the .icns file in the images subdirectory.
+
+
+IGNORE
 7. Edit paths in font-config to get rid of everything referring to /opt/paths
 
 # SHOULD BE DONE BY NOW
