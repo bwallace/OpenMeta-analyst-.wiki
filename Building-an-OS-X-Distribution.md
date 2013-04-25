@@ -51,7 +51,8 @@ All you *really* need to do is run ./make_mac_build and that will do everything 
     # To solve the text showing up as boxes issue
     cp /opt/local/lib/pango/1.8.0/modules/* .
     cp /opt/local/etc/pango/* .
-    cp /opt/local/etc/fonts/fonts.conf fonts.conf
+    #cp /opt/local/etc/fonts/fonts.conf fonts.conf
+
 
 6. Edit paths in pango.modules to refer just to the local path i.e. remove all top level directory stuff. Note: There is a function in open_meta_mac.py that creates pangorc with the path to pango.modules as required at run-time.
 
