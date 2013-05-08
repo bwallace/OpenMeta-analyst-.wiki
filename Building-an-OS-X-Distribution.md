@@ -1,76 +1,12 @@
-Concise instructions to myself:
+Easy:
 
-All you *really* need to do is run ./make_mac_build and that will do everything described below aside from making the executable have the right icon.
+1. Run ./make_mac_build from WITHIN the src folder and that will do everything aside from making the executable have the right icon.
+2. Change app icon to that of the .icns file in the images subdirectory.
+3. Make sure you package the zip file you release with the app, sample_data, and r_tmp folder 
 
-1. Run `./clean_build` to clean out all the build info (may have to run as sudo)
-2. `python setup_redux.py build`
-3. Copy R_dist folder in to ../frozen/Openmetaapp/Contents/MacOS folder
-4. Copy sample_data folder to ../frozen
-5. In frozen directory in MacOS folder:
-
-# 
-    cp /usr/lib/libcups.2.dylib libcups.2.dylib
-    cp /usr/lib/libiconv.2.dylib libiconv.2.usr.lib.dylib
-    sudo install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.2.usr.lib.dylib libcups.2.dylib
-
-
-    cp /opt/local/lib/libxml2.2.dylib libxml2.2.dylib
-    cp /opt/local/lib/libstdc++.6.dylib libstdc++.6.dylib
-    cp /opt/local/lib/libSM.6.dylib libSM.6.dylib 
-    cp /opt/local/lib/libICE.6.dylib libICE.6.dylib
-    cp /opt/local/lib/libpangocairo-1.0.0.dylib libpangocairo-1.0.0.dylib
-    cp /opt/local/lib/libpangoft2-1.0.0.dylib libpangoft2-1.0.0.dylib
-    cp /opt/local/lib/libpango-1.0.0.dylib libpango-1.0.0.dylib
-    cp /opt/local/lib/libgobject-2.0.0.dylib libgobject-2.0.0.dylib
-    cp /opt/local/lib/libglib-2.0.0.dylib libglib-2.0.0.dylib
-    cp /opt/local/lib/libfreetype.6.dylib libfreetype.6.dylib
-    cp /opt/local/lib/libfontconfig.1.dylib libfontconfig.1.dylib
-    cp /opt/local/lib/libcairo.2.dylib libcairo.2.dylib
-    cp /opt/local/lib/libX11.6.dylib libX11.6.dylib
-    cp /opt/local/lib/libXext.6.dylib libXext.6.dylib
-    cp /opt/local/lib/libXt.6.dylib libXt.6.dylib
-    cp /opt/local/lib/libXmu.6.dylib libXmu.6.dylib
-    cp /opt/local/lib/libtiff.5.dylib libtiff.5.dylib
-    cp /opt/local/lib/libjpeg.9.dylib libjpeg.9.dylib
-    cp /opt/local/lib/libpixman-1.0.dylib libpixman-1.0.dylib
-    cp /opt/local/lib/libxcb-shm.0.dylib libxcb-shm.0.dylib
-    cp /opt/local/lib/libX11-xcb.1.dylib libX11-xcb.1.dylib
-    cp /opt/local/lib/libxcb-render.0.dylib libxcb-render.0.dylib 
-    cp /opt/local/lib/libXrender.1.dylib libXrender.1.dylib 
-    cp /opt/local/lib/libxcb.1.dylib libxcb.1.dylib 
-    cp /opt/local/lib/libXau.6.dylib libXau.6.dylib 
-    cp /opt/local/lib/libXdmcp.6.dylib libXdmcp.6.dylib 
-    cp /opt/local/lib/libgmodule-2.0.0.dylib libgmodule-2.0.0.dylib
-    cp /opt/local/lib/libharfbuzz.0.dylib libharfbuzz.0.dylib 
-    cp /opt/local/lib/libgthread-2.0.0.dylib libgthread-2.0.0.dylib
-    cp /opt/local/lib/libffi.6.dylib libffi.6.dylib 
-    cp /opt/local/lib/libgraphite2.3.dylib libgraphite2.3.dylib
-    cp /opt/local/lib/libicule.49.dylib libicule.49.dylib
-    cp /opt/local/lib/libexpat.1.dylib libexpat.1.dylib
-
-    # To solve the text showing up as boxes issue
-    cp /opt/local/lib/pango/1.8.0/modules/* .
-    cp /opt/local/etc/pango/* .
-    #cp /opt/local/etc/fonts/fonts.conf fonts.conf
-
-
-6. Edit paths in pango.modules to refer just to the local path i.e. remove all top level directory stuff. Note: There is a function in open_meta_mac.py that creates pangorc with the path to pango.modules as required at run-time.
-
-7. Change app icon to that of the .icns file in the images subdirectory.
-
-
-IGNORE
-7. Edit paths in font-config to get rid of everything referring to /opt/paths
-
-# SHOULD BE DONE BY NOW
-
-Put this in open_meta-mac (with the appropriate path variables beforehand)
-
-#
-    export DYLD_LIBRARY_PATH=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/
-    export PANGO_RC_FILE=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/pangorc
-    export FONTCONFIG_FILE=/Users/george/git/frozen/OpenMetaAnalyst.app/Contents/MacOS/fonts.conf
-
+Notes:
+* There is a function in open_meta_mac.py that creates pangorc with the path to pango.modules as required at run-time. This solved a problem where the text in graphs produced by R showed up as boxes.
+* Without the r_tmp folder in the same directory as the app, R will not be able to make graphs
 
 ## POST MOUNTAIN-LION ##
 
