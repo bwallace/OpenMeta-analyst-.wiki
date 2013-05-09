@@ -7,6 +7,7 @@ Easy:
 Notes:
 * There is a function in open_meta_mac.py that creates pangorc with the path to pango.modules as required at run-time. This solved a problem where the text in graphs produced by R showed up as boxes.
 * Without the r_tmp folder in the same directory as the app, R will not be able to make graphs
+* These instructions were written while building a system where all the development stuff was installed using macports. (R, rpy2, PyQt4, python)
 
 ## POST MOUNTAIN-LION ##
 
