@@ -23,7 +23,7 @@ bq. > pyuic4.bat meta.ui -o ui_meta.py
 Now open up the generated ui_meta.py (I know, I know, you shouldn't have to edit this directly; but it was the path of least resistance). First, add the following at the top of the module (after the "from PyQt4..." line):
 
 bq. #import ma_data_table_view
-bq. from .. import ma_data_table_view  # changed due to change in directory structure
+from .. import ma_data_table_view  # changed due to change in directory structure
 
 Now, replace
 
