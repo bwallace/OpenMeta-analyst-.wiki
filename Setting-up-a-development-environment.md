@@ -23,6 +23,7 @@ PyQt is very nice in many ways, but installing it on OS X can be a pain. We reco
 > $ sudo port install py27-rpy2
 
 This will install R and rpy2 (since rpy2 depends on R)
+NOTE: Ran in to segfault problems upon trying from rpy2 import robjects as ro. Solution was to install rpy2 via easy_install instead of through macports.
 
 2) Set the environment variable correctly for Renviron: Add the following in your .profile:
 ***
