@@ -30,6 +30,7 @@ NOTE: Ran in to segfault problems upon trying from rpy2 import robjects as ro. S
 'export $R_HOME=/opt/local/lib/R/etc/x86_64'
 ***
 Change the directory to the location of your Renviron file. The above is for if your R installation was installed through MacPorts.
+ABOVE NOT NEEDED ANYMORE?
 
 Ignore the following if you installed R with macports:
 In order to compile R, gfortran must be installed but the one on CRAN doesn't work for OSX >= 10.7. Use the macports version instead.
