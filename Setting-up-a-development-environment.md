@@ -101,6 +101,7 @@ NEED pywin32: http://sourceforge.net/projects/pywin32/files/pywin32/Build%20218/
 http://www.lfd.uci.edu/~gohlke/pythonlibs/    <-- install unofficial rpy2 binary for rpy2 2.3.6
 
 set R_HOME environment variable to: C:\Program Files\R\R-3.0.1
+
 set R_USER to: george or byron or tom or chris or issa
 
 Need http://cran.r-project.org/bin/windows/Rtools/ to build packages
