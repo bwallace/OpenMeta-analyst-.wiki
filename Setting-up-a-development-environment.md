@@ -3,7 +3,6 @@ These are instructions for setting up a development environment for OpenMeta-Ana
 OpenMeta is written in Python & R. For the former, we recommend Python 2.7. For R, we now use R 3.0.1. On Windows, we advise one to install the binary distribution of Python 2.7, which can be retrieved [here](http://www.python.org/getit/windows/).
 
 # Mac #
-Recommended method:
 * Python: Use python installer from http://python.org/download/ for python 2.7
 * PyQt: Get an installer from the PyQtX project (complete version): http://sourceforge.net/projects/pyqtx/files
 * R: Download mac installer from cran: http://cran.us.r-project.org/
@@ -13,14 +12,18 @@ For making app builds:
 
 * cx_freeze: Download source from http://sourceforge.net/projects/cx-freeze/?source=dlp and follow the instructions in the readme to build and install.
 
-Macports method: ** CURRENTLY BROKEN because macports is supplying a version of rpy2 not compatible with the R they supply **
+Macports method: 
 * Install MacPorts from http://www.macports.org
 
-> port install py27-pyqt4
+> port install py27-pyqt4 R py27-pip py27-cx_Freeze
 
-> port install py27-rpy2
+Make sure to set correct python path.... ie
+> sudo port select --set python python27
 
-(will also install python)
+Then, install rpy2 NOT through macports.
+
+> pip-2.7 install rpy2
+
 
 
 For Mac, one may want to use the MacPorts version, if only to try and avoid headaches in installing PyQt (more on that next).
