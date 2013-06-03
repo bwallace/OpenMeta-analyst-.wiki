@@ -1,6 +1,32 @@
 These are instructions for setting up a development environment for OpenMeta-Analyst (OpenMeta for short). We include platform-specific advice where relevant. Installation on *nix platforms should be similar to OS X. 
 
-OpenMeta is written in Python & R. For the former, we recommend Python 2.7. For R, we now use R 2.13. On Windows, we advise one to install the binary distribution of Python 2.7, which can be retrieved [here](http://www.python.org/getit/windows/). For Mac, one may want to use the MacPorts version, if only to try and avoid headaches in installing PyQt (more on that next).
+OpenMeta is written in Python & R. For the former, we recommend Python 2.7. For R, we now use R 3.0.1. On Windows, we advise one to install the binary distribution of Python 2.7, which can be retrieved [here](http://www.python.org/getit/windows/).
+
+# Mac #
+Recommended method:
+* Python: Use python installer from http://python.org/download/ for python 2.7
+* PyQt: Get an installer from the PyQtX project (complete version): http://sourceforge.net/projects/pyqtx/files
+* R: Download mac installer from cran: http://cran.us.r-project.org/
+* rpy2: install via pip: pip install rpy2
+
+For making app builds:
+
+* cx_freeze: Download source from http://sourceforge.net/projects/cx-freeze/?source=dlp and follow the instructions in the readme to build and install.
+
+Macports method: ** CURRENTLY BROKEN because macports is supplying a version of rpy2 not compatible with the R they supply **
+* Install MacPorts from http://www.macports.org
+
+> port install py27-pyqt4
+
+> port install py27-rpy2
+
+(will also install python)
+
+
+For Mac, one may want to use the MacPorts version, if only to try and avoid headaches in installing PyQt (more on that next).
+
+##### PyQt #####
+PyQt is very nice in many ways, but installing it on OS X can be a pain. We recommend either using [MacPorts](http://www.macports.org/) or following the directions here: [http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html](http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html).
 
 ## Python dependencies
 
@@ -8,16 +34,9 @@ On Ubuntu `sudo apt-get install r-base-core python-rpy2 python-qt4`
 
 ### [PyQt4](http://www.riverbankcomputing.co.uk/software/pyqt/download/) 
 
-We use PyQt4 for our GUI library. Windows users can just grab the binary ([here](http://www.riverbankcomputing.co.uk/software/pyqt/download/)) and install it.
 
-PyQt is very nice in many ways, but installing it on OS X can be a pain. We recommend either using [MacPorts](http://www.macports.org/) or following the directions here: [http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html](http://chinbilly.blogspot.com/2010/01/building-pyqt4-on-snow-leopard.html). For the former, take the following steps:
 
-1) Install MacPorts from http://www.macports.org
-
-2) Open a terminal window and execute:
-> $ sudo port install py27-pyqt4
-
-### Preparing R
+### POSSIBLY DEPRECATED INSTRUCTIONS Preparing R ###
 
 1) Use Macports if you want your life to be easy:
 > $ sudo port install py27-rpy2
@@ -35,6 +54,11 @@ ABOVE NOT NEEDED ANYMORE?
 Ignore the following if you installed R with macports:
 In order to compile R, gfortran must be installed but the one on CRAN doesn't work for OSX >= 10.7. Use the macports version instead.
 R must be compiled with ./configure --enable-shlibs for rpy2 to work 
+
+#### Windows ####
+We use PyQt4 for our GUI library. Windows users can just grab the binary ([here](http://www.riverbankcomputing.co.uk/software/pyqt/download/)) and install it.
+
+
 
 ### [rpy2](http://rpy.sourceforge.net/rpy2.html). 
 
