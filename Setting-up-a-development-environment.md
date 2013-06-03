@@ -96,6 +96,7 @@ Note: on Ubuntu, mcmcpack and lme4 are also available from APT: `sudo apt-get in
 1. Install python 2.7
 2. get this rpy2 fixed for winows: https://bitbucket.org/breisfeld/rpy2_w32_fix/issue/1/binary-installer-for-win32
 
+NEED pywin32: http://sourceforge.net/projects/pywin32/files/pywin32/Build%20218/
 http://www.lfd.uci.edu/~gohlke/pythonlibs/
 
 Need http://cran.r-project.org/bin/windows/Rtools/ to build packages
