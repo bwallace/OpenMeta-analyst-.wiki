@@ -44,10 +44,8 @@ On Ubuntu `sudo apt-get install r-base-core python-rpy2 python-qt4`
 3. Get R from http://cran.us.r-project.org/. We are using the 64bit version.
 4. We also need Rtools from the same site (cran) in order to build packages.
 5. You need to set some environment variables for rpy2 to work correctly:
-
-set R_HOME environment variable to: C:\Program Files\R\R-3.0.1
-
-set R_USER to: george or byron or tom or chris or issa or whatever your name is
+    * set R_HOME environment variable to: C:\Program Files\R\R-3.0.1
+    * set R_USER to: george or byron or tom or chris or issa or whatever your name is
 
 6. [rpy2](http://rpy.sourceforge.net/rpy2.html).  We have had problems trying to install via pip or from source. We even had to install visual studio to try to solve some problem due to a missing vcvarsall.bat (problem was not solved). Luckily there is this site where you download an unofficial binary installer which is a godsend.
 
