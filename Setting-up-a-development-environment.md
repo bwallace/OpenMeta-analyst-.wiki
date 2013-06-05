@@ -63,6 +63,8 @@ You should get 4.
 
 7. Get the necessary R packages as described below or in the Readme.
 
+8. Install [py2exe](http://www.py2exe.org/) to make windows builds
+
 
 ## R dependencies
 --
