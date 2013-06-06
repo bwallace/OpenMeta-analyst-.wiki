@@ -7,14 +7,20 @@ OpenMeta is written in Python & R. For the former, we are using Python 2.7.5. Fo
 * Install MacPorts from http://www.macports.org
 
 Now install, all the necessary ports. Make sure the version of R is compatible (3.0.X)
+```
 > port install py27-pyqt4 R py27-pip py27-cx_Freeze
+```
 
 Make sure to set correct python path.... ie
+```
 > sudo port select --set python python27
+```
 
 Then, install rpy2 NOT through macports.
 
+```
 > pip-2.7 install rpy2
+```
 
 Now follow the instructions in the Readme to install the required R packages.
 
@@ -40,31 +46,39 @@ On Ubuntu `sudo apt-get install r-base-core python-rpy2 python-qt4`
 
 # Windows #
 1. Python: On Windows, we recommend installing the binary distribution of Python 2.7, which can be retrieved [here](http://www.python.org/getit/windows/).
+
 2. Also install pywin32 from http://sourceforge.net/projects/pywin32/. There is a link to it from the python.org site above.
+
 3. Get R from http://cran.us.r-project.org/. We are using the 64bit version.
+
 4. We also need Rtools from the same site (cran) in order to build packages.
+
 5. You need to set some environment variables for rpy2 to work correctly:
     * set R_HOME environment variable to: C:\Program Files\R\R-3.0.1
     * set R_USER to: george or byron or tom or chris or issa or whatever your name is
 
 6. [rpy2](http://rpy.sourceforge.net/rpy2.html).  We have had problems trying to install via pip or from source. We even had to install visual studio to try to solve some problem due to a missing vcvarsall.bat (problem was not solved). Luckily there is this site where you download an unofficial binary installer which is a godsend.
-
 http://www.lfd.uci.edu/~gohlke/pythonlibs/    <-- install unofficial rpy2 binary for rpy2 2.3.6
-
-Test your rpy2 installation by starting up a python console and typing:
-
-    > import rpy2
-    > from rpy2 import robjects as ro
-    > ro.r("2+2")
+Test your rpy2 installation by starting up a python console and typing: 
+```
+> import rpy2  
+> from rpy2 import robjects as ro  
+> ro.r("2+2")  
+```
 
 You should get 4.
 
-6. We use PyQt4 for our GUI library. Windows users can just grab the binary ([here](http://www.riverbankcomputing.co.uk/software/pyqt/download/)) and install it. We are currently using this one: PyQt4-4.10.1-gpl-Py2.7-Qt4.8.4-x64.exe
+7. We use PyQt4 for our GUI library. Windows users can just grab the binary ([here](http://www.riverbankcomputing.co.uk/software/pyqt/download/)) and install it. We are currently using this one: PyQt4-4.10.1-gpl-Py2.7-Qt4.8.4-x64.exe
 
-7. Get the necessary R packages as described below or in the Readme.
+8. Get the necessary R packages as described below or in the Readme.
 
-8. Install [py2exe](http://www.py2exe.org/) to make windows builds
+9. Install [py2exe](http://www.py2exe.org/) to make windows builds
 
+10. Add `C:\Program Files\R\R-3.0.1\bin\x64` to `PATH` environment variable
+
+11. Copy the 64 bit version of MSVCP90.dll fromsomewhere on the machine (it will probably be there) to `C:\Python27\DLLs`. If you don't have it, you can get it from [here](http://www.dll-files.com/pop.php?dll=msvcp90). Or you can search for it after installing [Microsoft Visual C++ Runtime Components](http://www.microsoft.com/downloads/en/details.aspx?familyid=A5C84275-3B97-4AB7-A40D-3802B2AF5FC2&displaylang=en)
+
+12. To allow the bundled Qt to display pixmaps, copy `C:\Python27\Lib\site-packages\PyQt4\plugins\imageformats` to the directory where the executable was built (probably `src\dist`)
 
 ## R dependencies
 --
