@@ -97,7 +97,7 @@ Install the following additional dependencies:
 
     > source("https://bioconductor.org/biocLite.R")
     > biocLite(c("graph", "RBGL", "Rgraphviz"))
-    > install.packages(c("ape","mice","Hmisc))
+    > install.packages(c("ape","mice","Hmisc"))
 
 Instead of using the install script you can do this from within a sudo-ed R:
 
