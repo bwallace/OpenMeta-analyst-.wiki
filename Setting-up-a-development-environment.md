@@ -93,12 +93,14 @@ If you'd rather install dependencies manually, openmetar depends on the followin
 * MCMCpack
 * hsroc (SEE NOTE)
 
-Install the following additional dependencies:
+Instead of using the install script you can do the following:
+
+Install the following additional dependencies first.
 
     > source("http://bioconductor.org/biocLite.R")
     > biocLite("graph", "Rgraphviz")
 
-Instead of using the install script you can do this from within a sudo-ed R:
+Then run from within a sudo-ed R:
 
     > install.packages(c("metafor","lme4","MCMCpack","igraph"))
 
