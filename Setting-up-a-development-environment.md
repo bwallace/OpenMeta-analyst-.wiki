@@ -98,7 +98,7 @@ Do the following instead of using the install script:
 Install the following additional dependencies first.
 
     > source("http://bioconductor.org/biocLite.R")
-    > biocLite("graph"
+    > biocLite("graph")
     > biocLite("Rgraphviz")
 
 Then run from within a sudo-ed R:
