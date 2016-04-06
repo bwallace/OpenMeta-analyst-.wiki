@@ -104,6 +104,7 @@ Install the following additional dependencies first.
 Then run from within a sudo-ed R:
 
     > install.packages(c("metafor","lme4","MCMCpack","igraph"))
+    > install.packages(c("ape","mice","Hmisc"))
 
 Note: The HSROC package used should be the one found in the OpenMetaAnalyst/R directory, not the one from CRAN. The version in OpenMetaAnalyst/R has been modified.
 
